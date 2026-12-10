@@ -11,6 +11,8 @@
 -- The data itself is in backend/src/main/resources/db/demo/R__demo_data.sql.
 -- =====================================================================
 
+-- The file is UTF-8 (Vietnamese text); psql on Windows would otherwise read it as WIN1252
+\encoding UTF8
 BEGIN;
 \ir ../backend/src/main/resources/db/demo/R__demo_data.sql
 COMMIT;
