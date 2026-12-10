@@ -6,7 +6,7 @@
       zoopass-build.zip   - ready-made files for hosting without Docker:
                               backend/zoopass-backend.jar  (java -jar, needs Java 21+ and PostgreSQL)
                               frontend/                   (static files for any web host / CDN)
-                              database/seed-data.sql, DEPLOY.md, .env.example
+                              DEPLOY.md, .env.example  (demo data: see DEPLOY.md)
   Needs: Java 21+, Maven, Node 20+ (the same tools as for local development).
   Note: Vite cannot build from a folder whose path contains "#"; the script then builds in a temporary copy.
 #>
@@ -17,7 +17,7 @@ $stage = Join-Path $release 'build'
 
 Write-Host '== Cleaning release folder'
 if (Test-Path $release) { Remove-Item -Recurse -Force $release }
-New-Item -ItemType Directory -Force (Join-Path $stage 'backend'), (Join-Path $stage 'frontend'), (Join-Path $stage 'database') | Out-Null
+New-Item -ItemType Directory -Force (Join-Path $stage 'backend'), (Join-Path $stage 'frontend') | Out-Null
 
 Write-Host '== Building backend (mvn package)'
 Push-Location (Join-Path $root 'backend')
@@ -52,7 +52,6 @@ try {
     if ($temp) { Remove-Item -Recurse -Force $temp -ErrorAction SilentlyContinue }
 }
 
-Copy-Item (Join-Path $root 'database\seed-data.sql') (Join-Path $stage 'database')
 Copy-Item (Join-Path $root 'DEPLOY.md'), (Join-Path $root '.env.example') $stage
 # tar (bsdtar, built into Windows 10+) writes "/" separators, so the zip also unpacks correctly on Linux
 & (Join-Path $env:SystemRoot 'System32\tar.exe') -a -c -f (Join-Path $release 'zoopass-build.zip') -C $stage .

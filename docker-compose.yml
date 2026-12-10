@@ -1,7 +1,7 @@
 # ZooPass full stack: PostgreSQL + Spring Boot API + React (nginx).
 #   cp .env.example .env      (then edit the values, at least POSTGRES_PASSWORD and JWT_SECRET)
 #   docker compose up -d --build
-#   docker compose exec -T db psql -U zoopass -d zoopass < database/seed-data.sql   (demo data, once)
+# Demo data (accounts for every role, orders...): DEMO_DATA_LOCATIONS in .env (on by default in .env.example).
 # Website: http://localhost (or http://<server-ip>)  ·  Swagger UI: http://localhost/swagger-ui.html
 # The browser only talks to the frontend container; nginx forwards /api to the backend.
 services:
@@ -54,6 +54,8 @@ services:
       VNPAY_HASH_SECRET: ${VNPAY_HASH_SECRET:-}
       VNPAY_RETURN_URL: ${PUBLIC_URL:-http://localhost}/api/v1/payments/vnpay/return
       UPLOAD_DIR: /app/uploads
+      # With classpath:db/demo Flyway also runs the repeatable migration that loads the demo data once
+      SPRING_FLYWAY_LOCATIONS: ${DEMO_DATA_LOCATIONS:-classpath:db/migration}
       TZ: Asia/Ho_Chi_Minh
     # Published for direct API checks; nginx does not need it. Remove on a public server if you like.
     ports:

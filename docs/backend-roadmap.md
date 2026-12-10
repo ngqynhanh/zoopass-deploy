@@ -81,7 +81,8 @@ these points:
 
 ## Week 5 – Deploy (done)
 
-- [x] `database/seed-data.sql`: demo accounts for every role, 30 customers, zones, activities, animals, FAQs,
+- [x] Demo data (`db/demo/R__demo_data.sql`, loaded by Flyway when `classpath:db/demo` is enabled, or by hand with
+  `database/seed-data.sql`): demo accounts for every role, 30 customers, zones, activities, animals, FAQs,
   51 orders with items, payments, e-tickets and gate scans (~370 records on top of the reference data).
 - [x] Full stack in Docker Compose: PostgreSQL + backend (prod profile) + frontend (nginx serves the build and
   forwards `/api` to the backend, so the site has one origin).
