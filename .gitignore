@@ -27,3 +27,5 @@ Thumbs.db
 _build/
 
 *.pdf
+# Packages built by scripts/pack.ps1
+release/

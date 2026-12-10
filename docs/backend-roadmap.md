@@ -79,6 +79,10 @@ these points:
 - [x] Scheduled jobs (`ScheduledJobs`): visit reminders, group expiry, stale payment links, token cleanup.
 - [x] Revenue reports (`/reports/revenue`, by product, CSV export) for managers.
 
-## Week 5 – Deploy
+## Week 5 – Deploy (done)
 
-- `database/seed-data.sql` (100+ records), deployment, docs.
+- [x] `database/seed-data.sql`: demo accounts for every role, 30 customers, zones, activities, animals, FAQs,
+  51 orders with items, payments, e-tickets and gate scans (~370 records on top of the reference data).
+- [x] Full stack in Docker Compose: PostgreSQL + backend (prod profile) + frontend (nginx serves the build and
+  forwards `/api` to the backend, so the site has one origin).
+- [x] `scripts/pack.ps1` builds the release packages; `DEPLOY.md` explains Docker / Render + Vercel / plain Java hosting.
