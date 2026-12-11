@@ -186,8 +186,9 @@ npm run build
 ├── database/
 │   ├── schema.sql        all tables, constraints, indexes and triggers in one file
 │   ├── seed-data.sql     demo data for psql (loads the backend's demo migration)
-│   ├── ER-diagram.png    ER diagram
-│   └── ER-diagram.md     ER diagram in Mermaid (all business tables)
+│   ├── ER-diagram.png    ER diagram (all tables)
+│   ├── ER-diagram-conceptual.png  conceptual ERD from week 1
+│   └── ER-diagram.md     ER diagram in Mermaid (all 23 tables)
 ├── docs/
 │   ├── API.md            API reference
 │   ├── DEPLOYMENT.md     deployment guide (Docker server, Render + Vercel, plain Java)
