@@ -86,4 +86,4 @@ these points:
   51 orders with items, payments, e-tickets and gate scans (~370 records on top of the reference data).
 - [x] Full stack in Docker Compose: PostgreSQL + backend (prod profile) + frontend (nginx serves the build and
   forwards `/api` to the backend, so the site has one origin).
-- [x] `scripts/pack.ps1` builds the release packages; `DEPLOY.md` explains Docker / Render + Vercel / plain Java hosting.
+- [x] `scripts/pack.ps1` builds the release packages; `docs/DEPLOYMENT.md` explains Docker / Render + Vercel / plain Java hosting.

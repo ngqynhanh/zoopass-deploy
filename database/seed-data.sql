@@ -1,6 +1,6 @@
 -- =====================================================================
 -- ZooPass demo data, loaded by hand with psql (the backend can also load it itself:
--- set SPRING_FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/demo, see DEPLOY.md).
+-- set SPRING_FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/demo, see docs/DEPLOYMENT.md).
 -- Run ONCE on a database that Flyway has already migrated (start the backend once first),
 -- from the project folder:
 --   psql "<database url>" -f database/seed-data.sql

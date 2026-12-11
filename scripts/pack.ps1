@@ -6,7 +6,7 @@
       zoopass-build.zip   - ready-made files for hosting without Docker:
                               backend/zoopass-backend.jar  (java -jar, needs Java 21+ and PostgreSQL)
                               frontend/                   (static files for any web host / CDN)
-                              DEPLOY.md, .env.example  (demo data: see DEPLOY.md)
+                              DEPLOYMENT.md, .env.example  (demo data: see docs/DEPLOYMENT.md)
   Needs: Java 21+, Maven, Node 20+ (the same tools as for local development).
   Note: Vite cannot build from a folder whose path contains "#"; the script then builds in a temporary copy.
 #>
@@ -52,7 +52,7 @@ try {
     if ($temp) { Remove-Item -Recurse -Force $temp -ErrorAction SilentlyContinue }
 }
 
-Copy-Item (Join-Path $root 'DEPLOY.md'), (Join-Path $root '.env.example') $stage
+Copy-Item (Join-Path $root 'docs\DEPLOYMENT.md'), (Join-Path $root '.env.example') $stage
 # tar (bsdtar, built into Windows 10+) writes "/" separators, so the zip also unpacks correctly on Linux
 & (Join-Path $env:SystemRoot 'System32\tar.exe') -a -c -f (Join-Path $release 'zoopass-build.zip') -C $stage .
 if ($LASTEXITCODE -ne 0) { throw 'zip failed' }
@@ -68,4 +68,4 @@ try {
 Write-Host ''
 Write-Host 'Done:'
 Get-ChildItem $release -Filter *.zip | ForEach-Object { '   {0}  ({1:N1} MB)' -f $_.FullName, ($_.Length / 1MB) }
-Write-Host 'Next: follow DEPLOY.md'
+Write-Host 'Next: follow docs/DEPLOYMENT.md'
