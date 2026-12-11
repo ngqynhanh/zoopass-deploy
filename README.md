@@ -1,5 +1,7 @@
 # ZooPass
 
+[![CI](https://github.com/ngqynhanh/zoopass-deploy/actions/workflows/ci.yml/badge.svg)](https://github.com/ngqynhanh/zoopass-deploy/actions/workflows/ci.yml)
+
 Online ticketing and visit planning for Saigon Zoo (Thảo Cầm Viên Sài Gòn). Visitors buy gate tickets and
 experience combos online, pay with VNPay and get QR e-tickets by email. Schools and organisations book group
 visits with proof documents for discounts. Staff review those documents and scan tickets at the gate. Managers
@@ -178,6 +180,9 @@ npm run lint
 npm run build
 ```
 
+GitHub Actions runs both on every push and pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml));
+the badge at the top shows the result for `main`.
+
 ## Repository layout
 
 ```
@@ -194,6 +199,7 @@ npm run build
 │   ├── DEPLOYMENT.md     deployment guide (Docker server, Render + Vercel, plain Java)
 │   ├── CONTRIBUTING.md   branches, commit messages and coding standards
 │   └── screenshots/
+├── .github/workflows/ci.yml  CI: backend tests, frontend lint and build
 ├── scripts/pack.ps1  builds the release packages
 ├── docker-compose.yml
 ├── .env.example
