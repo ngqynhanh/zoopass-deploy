@@ -51,6 +51,7 @@ There are also 30 customers `khach01@zoopass.test` … `khach30@zoopass.test`, a
   review and resubmission.
 - **Payments:** VNPay sandbox with signed return and IPN callbacks, and cash payments at the counter.
 - **E-tickets:** QR codes sent by email, gate check-in with entry counting.
+- **FAQ search:** public API with PostgreSQL full-text search (`tsvector` + GIN index), best matches first.
 - **Revenue dashboard** for managers and admins: Chart.js bar chart by day or month and a doughnut chart, with date ranges and CSV export.
 - **Operations:** audit log of important changes, scheduled jobs (unpaid order expiry, group booking expiry, stale payment cleanup,
   visit reminder emails, expired token cleanup),
