@@ -5,8 +5,9 @@
 -- from the project folder:
 --   psql "<database url>" -f database/seed-data.sql
 --
--- Adds about 370 records: demo accounts for every role, 30 customers, zones, activities, animals,
--- FAQs, 45 individual orders and 6 group bookings with their items, payments, e-tickets and gate scans,
+-- Adds about 410 records: demo accounts for every role, 30 customers, zones, activities, animals,
+-- FAQs, promotions, 45 individual orders and 11 group bookings (5 with proof documents to review) with their
+-- items, payments, e-tickets and gate scans,
 -- spread over two months so the revenue dashboard has data. Safe to run twice.
 -- The data itself is in backend/src/main/resources/db/demo/R__demo_data.sql.
 -- =====================================================================
