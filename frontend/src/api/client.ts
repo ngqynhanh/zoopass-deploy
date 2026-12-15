@@ -111,3 +111,14 @@ export function getApiError(error: unknown): ApiError | null {
   }
   return null;
 }
+/**
+ * Thông báo lỗi để hiển thị cho người dùng: với lỗi VALIDATION_FAILED thì lấy lý do cụ thể
+ * của từng trường (vd "Đơn cần ít nhất 1 vé vào cổng hoặc 1 combo") thay cho câu chung "Dữ liệu không hợp lệ".
+ */
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  const apiErr = getApiError(error);
+  if (!apiErr) return fallback;
+  const details = apiErr.errors?.map((item) => item.message).filter(Boolean) ?? [];
+  if (details.length > 0) return Array.from(new Set(details)).join('. ');
+  return apiErr.message || fallback;
+}
