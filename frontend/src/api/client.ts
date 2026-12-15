@@ -6,6 +6,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 // Lưu access token trong RAM (tránh rủi ro XSS so với localStorage)
 let accessToken: string | null = null;
 let onUnauthorizedCallback: (() => void) | null = null;
+let onAccountDisabledCallback: (() => void) | null = null;
 
 export const tokenStore = {
   get: () => accessToken,
@@ -14,6 +15,10 @@ export const tokenStore = {
   },
   setUnauthorizedHandler: (handler: () => void) => {
     onUnauthorizedCallback = handler;
+  },
+  // Admin khóa tài khoản trong lúc người dùng đang đăng nhập
+  setAccountDisabledHandler: (handler: () => void) => {
+    onAccountDisabledCallback = handler;
   },
 };
 
@@ -79,6 +84,13 @@ apiClient.interceptors.response.use(
     const reqUrl = originalRequest?.url ?? '';
 
     const shouldSkip = AUTH_SKIP_REFRESH_PATHS.some((p) => reqUrl.includes(p));
+
+    // Tài khoản vừa bị admin khóa: đăng xuất ngay và báo lý do (trang đăng nhập tự xử lý lỗi của chính nó)
+    if (status === 403 && error.response?.data?.code === 'ACCOUNT_DISABLED' && !reqUrl.includes('/auth/login')) {
+      accessToken = null;
+      onAccountDisabledCallback?.();
+      return Promise.reject(error);
+    }
 
     if (status === 401 && originalRequest && !originalRequest._retry && !shouldSkip) {
       originalRequest._retry = true;
