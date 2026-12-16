@@ -175,6 +175,27 @@ class CheckInApiTest {
     }
 
     @Test
+    void aGroupThatStillOwesItsBalanceCannotEnter() throws Exception {
+        // Deposit paid online, 630.000 đ still to pay in cash at the counter
+        jdbc.update("""
+                UPDATE orders SET order_type = 'GROUP', status = 'CONFIRMED', subtotal = 900000,
+                    total_amount = 900000, paid_amount = 270000
+                WHERE id = ?""", orderId);
+
+        mockMvc.perform(lookup(qr, staffBearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.canEnter").value(false))
+                .andExpect(jsonPath("$.reason").value(containsString("630.000 đ")));
+        scan(qr, 1, "NBK_MAIN", staffBearer)
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.message").value(containsString("Thu tiền còn lại")));
+
+        // Once the cash is collected the group goes in
+        jdbc.update("UPDATE orders SET status = 'PAID', paid_amount = total_amount WHERE id = ?", orderId);
+        scan(qr, 1, "NBK_MAIN", staffBearer).andExpect(status().isCreated());
+    }
+
+    @Test
     void theOrderCodeWorksWhenTheQrCannotBeScanned() throws Exception {
         String orderCode = jdbc.queryForObject("SELECT order_code FROM orders WHERE id = ?", String.class, orderId);
 

@@ -45,7 +45,8 @@ import org.springframework.transaction.annotation.Transactional;
  * the gate still checks the visitor in person, as with a scanned QR.
  *
  * <p>A ticket admits people while it is ACTIVE, not expired, the visit date has come (Vietnam time), its
- * order is still paid/confirmed and it has entries left. When the last entry is used it becomes USED.
+ * order is still paid/confirmed with nothing left to pay (a group pays its cash balance at the counter first)
+ * and it has entries left. When the last entry is used it becomes USED.
  */
 @Service
 public class CheckInService {
@@ -181,6 +182,11 @@ public class CheckInService {
         }
         if (!ADMITTING_ORDER_STATUSES.contains(order.status())) {
             return "Đơn hàng " + order.orderCode() + " không còn hiệu lực";
+        }
+        if (order.balanceDue() != null && order.balanceDue().signum() > 0) {
+            // A group pays its balance in cash at the counter before entering (CONFIRMED -> PAID)
+            return "Đoàn còn phải thanh toán " + String.format(java.util.Locale.GERMANY, "%,.0f", order.balanceDue()) + " đ. "
+                    + "Thu tiền mặt ở mục \"Thu tiền còn lại\" trước khi cho vào cổng";
         }
         LocalDate today = LocalDate.ofInstant(now, VIETNAM);
         if (today.isBefore(ticket.getValidFrom())) {
