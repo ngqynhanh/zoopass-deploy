@@ -41,6 +41,9 @@ import org.springframework.transaction.annotation.Transactional;
  * {@code ticket.max_people_per_scan} (4) people per scan. Every scan is stored in {@code check_ins} and
  * written to the audit log.
  *
+ * <p>Staff may type the order code instead of scanning (no camera, damaged QR). Order codes are not secret, so
+ * the gate still checks the visitor in person, as with a scanned QR.
+ *
  * <p>A ticket admits people while it is ACTIVE, not expired, the visit date has come (Vietnam time), its
  * order is still paid/confirmed and it has entries left. When the last entry is used it becomes USED.
  */
@@ -72,7 +75,9 @@ public class CheckInService {
     /** Shows a scanned ticket and whether it can be used now, without using any entry. */
     @Transactional(readOnly = true)
     public GateTicketView lookup(String code) {
-        Ticket ticket = tickets.findByQrToken(tokenOf(code))
+        String token = tokenOf(code);
+        Ticket ticket = tickets.findByQrToken(token)
+                .or(() -> tickets.findByOrderCode(token))
                 .orElseThrow(CheckInService::unknownCode);
         return view(ticket, order(ticket));
     }
@@ -91,7 +96,9 @@ public class CheckInService {
         if (people > perScan) {
             throw new FieldValidationException("people", "Tối đa " + perScan + " người mỗi lần quét");
         }
-        Ticket ticket = tickets.findByQrTokenForUpdate(tokenOf(request.code()))
+        String token = tokenOf(request.code());
+        Ticket ticket = tickets.findByQrTokenForUpdate(token)
+                .or(() -> tickets.findByOrderCodeForUpdate(token))
                 .orElseThrow(CheckInService::unknownCode);
         OrderInfo order = order(ticket);
         String refusal = refusal(ticket, order);
@@ -199,7 +206,10 @@ public class CheckInService {
         return settings.getInt("ticket.max_people_per_scan");
     }
 
-    /** Accepts the full QR content ({@code ZOOPASS:<token>}) or the bare token typed by hand. */
+    /**
+     * Accepts the full QR content ({@code ZOOPASS:<token>}) or the bare token typed by hand. Callers fall back
+     * to the order code (e.g. ZP261216WS3UPV) when no ticket has that token.
+     */
     static String tokenOf(String code) {
         String trimmed = code.trim();
         return trimmed.startsWith(QrCodeService.PREFIX) ? trimmed.substring(QrCodeService.PREFIX.length()) : trimmed;
@@ -210,6 +220,6 @@ public class CheckInService {
     }
 
     private static ApiException unknownCode() {
-        return new ApiException(ErrorCode.RESOURCE_NOT_FOUND, "Mã QR không phải vé ZooPass");
+        return new ApiException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy vé ZooPass với mã QR hoặc mã đơn này");
     }
 }
